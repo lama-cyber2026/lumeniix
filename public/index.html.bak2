@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMENIIX | دار معدات السينما الفاخرة - لمى ناصر الدراويش</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #040508; color: #f4f1ea; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.07) 0%, transparent 55%); }
+    .font-brand { font-family: 'Cinzel', 'Cairo', serif; }
+    .luxury-gold { background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-luxury { background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%); color: #050608; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(212, 175, 55, 0.22); }
+    .btn-luxury:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(212, 175, 55, 0.4); }
+    .velvet-glass { background: rgba(12, 15, 23, 0.85); backdrop-filter: blur(18px); border: 1px solid rgba(212, 175, 55, 0.16); }
+    .product-card { transition: all 0.35s ease; }
+    .product-card:hover { transform: translateY(-5px); border-color: rgba(212, 175, 55, 0.45); box-shadow: 0 22px 40px rgba(0, 0, 0, 0.85); }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#d4af37] selection:text-black">
+
+  <div class="bg-[#020305] border-b border-[#d4af37]/15 text-[11px] py-2 px-4 text-stone-400">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-4">
+        <span data-ar="فلسطين - الخليل - دورا" data-en="Dura, Hebron, Palestine">فلسطين - الخليل - دورا</span>
+        <span class="text-[#d4af37]/40">|</span>
+        <a href="https://wa.me/970593055156" target="_blank" class="text-[#e5c158] hover:underline tracking-wider" dir="ltr">+970 593 055 156</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-stone-300 font-semibold">تأسيس وإدارة: <strong class="text-[#f3e5ab]">لمى ناصر الدراويش</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sticky top-0 z-40 velvet-glass border-b border-[#d4af37]/15">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg btn-luxury flex items-center justify-center font-brand font-extrabold text-lg">L</div>
+        <div>
+          <span class="font-brand text-lg font-bold tracking-[0.2em] luxury-gold block leading-none">LUMENIIX</span>
+          <span class="text-[9px] text-stone-400 tracking-[0.25em] uppercase block mt-0.5">HAUTE CINEMA HOUSE</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-7 text-xs font-semibold text-stone-300">
+        <a href="#catalog" class="hover:text-[#e5c158] transition" data-ar="الكتالوج الملكي (16)" data-en="Cinema Catalog (16)">الكتالوج الملكي (16)</a>
+        <a href="#rig-builder" class="hover:text-[#e5c158] transition" data-ar="مُركّب الكاميرا التفاعلي" data-en="Interactive Rig Builder">مُركّب الكاميرا التفاعلي</a>
+        <a href="#contact" class="hover:text-[#e5c158] transition" data-ar="الاستشارات والتواصل" data-en="Concierge & Contact">الاستشارات والتواصل</a>
+        <button onclick="openAdmin()" class="text-[#e5c158] hover:underline" data-ar="لوحة الإدارة" data-en="Admin">لوحة الإدارة</button>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleLang()" id="langBtn" class="px-3 py-1.5 rounded-lg border border-[#d4af37]/25 text-[11px] font-bold text-[#f3e5ab] hover:bg-[#d4af37]/10 transition">EN</button>
+        <button onclick="openCart()" class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-[#d4af37]/25 hover:border-[#d4af37] text-xs font-semibold flex items-center gap-2 transition">
+          <span data-ar="الحقيبة" data-en="Bag">الحقيبة</span>
+          <span id="cartCount" class="px-1.5 py-0.5 rounded-full bg-[#d4af37] text-black font-bold text-[10px]">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="relative h-[76vh] min-h-[500px] flex items-center justify-center overflow-hidden border-b border-[#d4af37]/15">
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <iframe src="https://www.youtube.com/embed/LXb3EKWsInQ?autoplay=1&mute=1&controls=0&loop=1&playlist=LXb3EKWsInQ&rel=0&playsinline=1" class="w-[140vw] h-[140vh] max-w-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-40 scale-110" allow="autoplay; encrypted-media" frameborder="0"></iframe>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#040508] via-[#040508]/65 to-[#040508]/80"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full velvet-glass border border-[#d4af37]/30 text-[#f3e5ab] text-[11px] tracking-wide mb-5">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#d4af37]"></span>
+        <span data-ar="LUMENIIX — بإدارة لمى ناصر الدراويش" data-en="LUMENIIX — Curated by Lama Naser Al-Darawish">LUMENIIX — بإدارة لمى ناصر الدراويش</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-4 leading-snug text-stone-100">
+        <span data-ar="فخامة الصورة السينمائية" data-en="The Art of Cinema Engineering">فخامة الصورة السينمائية</span>
+        <span class="luxury-gold font-extrabold block sm:inline" data-ar=" بين يديك" data-en=" Perfected"> بين يديك</span>
+      </h1>
+
+      <p class="max-w-xl mx-auto text-stone-300/90 text-xs sm:text-sm mb-7 leading-relaxed" data-ar="مجموعة منتقاة من كاميرات ARRI و RED و Sony والعدسات السينمائية النادرة، متاحة للاقتناء أو التأجير الاحترافي مع نظام تركيب العدّة التفاعلي." data-en="A curated collection of ARRI, RED, and Sony cinema cameras and rare lenses, available for acquisition or rental with our interactive rig configurator.">
+        مجموعة منتقاة من كاميرات ARRI و RED و Sony والعدسات السينمائية النادرة، متاحة للاقتناء أو التأجير الاحترافي مع نظام تركيب العدّة التفاعلي.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3.5">
+        <a href="#catalog" class="btn-luxury px-6 py-2.5 rounded-xl text-xs tracking-wide" data-ar="تصفح 16 معدة سينمائية" data-en="Explore 16 Cinema Pieces">تصفح 16 معدة سينمائية</a>
+        <a href="#rig-builder" class="px-6 py-2.5 rounded-xl velvet-glass border border-[#d4af37]/35 hover:border-[#d4af37] text-[#f3e5ab] text-xs font-semibold transition" data-ar="ركّب كاميرتك تفاعلياً" data-en="Interactive Rig Builder">ركّب كاميرتك تفاعلياً</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="rig-builder" class="max-w-7xl mx-auto px-4 py-16 border-b border-[#d4af37]/10">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-[#d4af37] text-[11px] font-bold tracking-[0.2em] uppercase">INTERACTIVE RIG STUDIO</span>
+      <h2 class="text-2xl sm:text-3xl font-bold mt-1 mb-2" data-ar="مُركّب الكاميرا السينمائية التفاعلي" data-en="Interactive Cinema Camera Configurator">مُركّب الكاميرا السينمائية التفاعلي</h2>
+      <p class="text-stone-400 text-xs sm:text-sm" data-ar="انقر على كل وحدة لتركيب كاميرتك خطوة بخطوة وشاهد اكتمال المنظومة مع خصم 15%" data-en="Click each module to assemble your cinema rig step-by-step with 15% off">انقر على كل وحدة لتركيب كاميرتك خطوة بخطوة وشاهد اكتمال المنظومة مع خصم 15%</p>
+    </div>
+
+    <div class="velvet-glass rounded-3xl p-6 sm:p-8 border border-[#d4af37]/25">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 bg-[#06080d] rounded-2xl p-6 border border-[#d4af37]/20">
+          <div class="flex justify-between items-center text-[10px] text-[#d4af37] mb-4 font-mono">
+            <span>LUMENIIX RIG BLUEPRINT</span>
+            <span class="px-2 py-0.5 rounded bg-[#d4af37]/15">نظام متوافق 100%</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl border border-[#d4af37] bg-[#d4af37]/10 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#d4af37]/20 text-[#f3e5ab] flex items-center justify-center text-xs font-bold">01</span>
+                <div>
+                  <span class="text-[10px] text-stone-400 block">هيكل الكاميرا (Core Body)</span>
+                  <strong id="visCamName" class="text-xs text-white">ARRI ALEXA Mini LF</strong>
+                </div>
+              </div>
+              <span class="text-[#d4af37] text-xs font-bold">✓</span>
+            </div>
+
+            <div class="flex justify-center"><div class="w-0.5 h-3 bg-[#d4af37]/40"></div></div>
+
+            <div class="p-3.5 rounded-xl border border-[#d4af37] bg-[#d4af37]/10 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#d4af37]/20 text-[#f3e5ab] flex items-center justify-center text-xs font-bold">02</span>
+                <div>
+                  <span class="text-[10px] text-stone-400 block">البصريات والعدسة (Optics)</span>
+                  <strong id="visLensName" class="text-xs text-white">Cooke Anamorphic 50mm</strong>
+                </div>
+              </div>
+              <span class="text-[#d4af37] text-xs font-bold">✓</span>
+            </div>
+
+            <div class="flex justify-center"><div class="w-0.5 h-3 bg-[#d4af37]/40"></div></div>
+
+            <div class="p-3.5 rounded-xl border border-[#d4af37] bg-[#d4af37]/10 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#d4af37]/20 text-[#f3e5ab] flex items-center justify-center text-xs font-bold">03</span>
+                <div>
+                  <span class="text-[10px] text-stone-400 block">الإضاءة / الثبات / الصوت</span>
+                  <strong id="visAccName" class="text-xs text-white">Aputure LS 600d Pro</strong>
+                </div>
+              </div>
+              <span class="text-[#d4af37] text-xs font-bold">✓</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <label class="text-xs font-bold text-[#f3e5ab] mb-2 block" data-ar="1. انقر لاختيار الكاميرا الأساسية" data-en="1. Click to Select Core Camera">1. انقر لاختيار الكاميرا الأساسية</label>
+            <div id="rigCamOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-[#f3e5ab] mb-2 block" data-ar="2. انقر لتركيب العدسة السينمائية" data-en="2. Click to Mount Cinema Lens">2. انقر لتركيب العدسة السينمائية</label>
+            <div id="rigLensOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-[#f3e5ab] mb-2 block" data-ar="3. انقر لإضافة الإضاءة أو الجيمبال" data-en="3. Click to Attach Lighting / Gimbal">3. انقر لإضافة الإضاءة أو الجيمبال</label>
+            <div id="rigAccOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div class="pt-4 border-t border-[#d4af37]/20 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] text-stone-400 block" data-ar="تكلفة المنظومة الكاملة (بعد خصم التركيب 15%):" data-en="Complete Rig Total (15% Off):">تكلفة المنظومة الكاملة (بعد خصم التركيب 15%):</span>
+              <div class="flex items-baseline gap-3 mt-1">
+                <span id="kitBuyTotal" class="text-2xl font-extrabold luxury-gold">$0</span>
+                <span class="text-stone-600">|</span>
+                <span id="kitRentTotal" class="text-base font-bold text-emerald-400">$0 / يوم</span>
+              </div>
+            </div>
+            <button onclick="addKitToCart()" class="btn-luxury px-6 py-3 rounded-xl text-xs" data-ar="اعتماد التركيب وإضافته للحقيبة" data-en="Add Assembled Rig to Bag">اعتماد التركيب وإضافته للحقيبة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="max-w-7xl mx-auto px-4 py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="text-[#d4af37] text-[11px] font-bold tracking-[0.2em] uppercase">CURATED COLLECTION</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-1" data-ar="كتالوج المعدات السينمائية (16 منتج)" data-en="Cinema Equipment Catalog (16 Items)">كتالوج المعدات السينمائية (16 منتج)</h2>
+      </div>
+      <div class="w-full md:w-72">
+        <input type="text" id="searchInput" onkeyup="renderProducts()" placeholder="ابحث عن ARRI, RED, Sony..." class="w-full px-4 py-2.5 rounded-xl velvet-glass text-xs focus:outline-none focus:border-[#d4af37]">
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-8">
+      <button onclick="setCat('all')" class="cat-btn px-4 py-2 rounded-xl bg-[#d4af37] text-black text-xs font-bold transition" data-cat="all" data-ar="الكل (16)" data-en="All (16)">الكل (16)</button>
+      <button onclick="setCat('cameras')" class="cat-btn px-4 py-2 rounded-xl velvet-glass text-stone-300 text-xs font-semibold hover:border-[#d4af37]/50 transition" data-cat="cameras" data-ar="كاميرات السينما (7)" data-en="Cameras (7)">كاميرات السينما (7)</button>
+      <button onclick="setCat('lenses')" class="cat-btn px-4 py-2 rounded-xl velvet-glass text-stone-300 text-xs font-semibold hover:border-[#d4af37]/50 transition" data-cat="lenses" data-ar="العدسات (3)" data-en="Lenses (3)">العدسات (3)</button>
+      <button onclick="setCat('drones')" class="cat-btn px-4 py-2 rounded-xl velvet-glass text-stone-300 text-xs font-semibold hover:border-[#d4af37]/50 transition" data-cat="drones" data-ar="الدرون الجوي (2)" data-en="Drones (2)">الدرون الجوي (2)</button>
+      <button onclick="setCat('lighting')" class="cat-btn px-4 py-2 rounded-xl velvet-glass text-stone-300 text-xs font-semibold hover:border-[#d4af37]/50 transition" data-cat="lighting" data-ar="الإضاءة (2)" data-en="Lighting (2)">الإضاءة (2)</button>
+      <button onclick="setCat('stabilizers')" class="cat-btn px-4 py-2 rounded-xl velvet-glass text-stone-300 text-xs font-semibold hover:border-[#d4af37]/50 transition" data-cat="stabilizers" data-ar="المثبتات" data-en="Stabilizers">المثبتات</button>
+      <button onclick="setCat('audio')" class="cat-btn px-4 py-2 rounded-xl velvet-glass text-stone-300 text-xs font-semibold hover:border-[#d4af37]/50 transition" data-cat="audio" data-ar="الصوتيات" data-en="Audio">الصوتيات</button>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <section id="contact" class="max-w-7xl mx-auto px-4 py-16 border-t border-[#d4af37]/15">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <span class="text-[#d4af37] text-[11px] font-bold tracking-[0.2em] uppercase">PRIVATE CONCIERGE</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-1 mb-3" data-ar="تواصل مباشر مع إدارة LUMENIIX" data-en="Direct Concierge — LUMENIIX">تواصل مباشر مع إدارة LUMENIIX</h2>
+        <p class="text-stone-400 text-xs sm:text-sm mb-6 leading-relaxed">بإشراف المؤسِّسة <strong class="text-[#f3e5ab]">لمى ناصر الدراويش</strong>، نقدم استشارات تجهيز الاستوديوهات وشركات الإنتاج وتأمين أحدث المعدات السينمائية في فلسطين.</p>
+
+        <div class="space-y-3 text-xs">
+          <div class="velvet-glass p-4 rounded-2xl flex items-center justify-between">
+            <span class="text-stone-400">المؤسسة والمديرة العامة:</span>
+            <strong class="text-[#f3e5ab]">لمى ناصر الدراويش (Lama Naser Al-Darawish)</strong>
+          </div>
+          <div class="velvet-glass p-4 rounded-2xl flex items-center justify-between">
+            <span class="text-stone-400">العنوان:</span>
+            <strong class="text-stone-200">فلسطين - الخليل - دورا</strong>
+          </div>
+          <a href="https://wa.me/970593055156" target="_blank" class="velvet-glass p-4 rounded-2xl flex items-center justify-between hover:border-[#d4af37]/50 transition">
+            <span class="text-stone-400">واتساب وهاتف مباشر:</span>
+            <strong class="text-emerald-400" dir="ltr">0593055156</strong>
+          </a>
+          <a href="mailto:22510033@sume.edu.ps" class="velvet-glass p-4 rounded-2xl flex items-center justify-between hover:border-[#d4af37]/50 transition">
+            <span class="text-stone-400">البريد الرسمي:</span>
+            <strong class="text-[#e5c158]">22510033@sume.edu.ps</strong>
+          </a>
+        </div>
+      </div>
+
+      <form onsubmit="sendMessage(event)" class="velvet-glass p-6 sm:p-7 rounded-3xl space-y-3.5">
+        <h3 class="text-lg font-bold text-[#f3e5ab]">طلب استشارة أو حجز خاص</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="text" id="msgName" required placeholder="الاسم الكامل" class="p-3 rounded-xl bg-[#040508] border border-white/10 text-xs focus:border-[#d4af37] outline-none">
+          <input type="tel" id="msgPhone" required placeholder="رقم الهاتف" class="p-3 rounded-xl bg-[#040508] border border-white/10 text-xs focus:border-[#d4af37] outline-none">
+        </div>
+        <input type="text" id="msgSubject" required placeholder="الموضوع" class="w-full p-3 rounded-xl bg-[#040508] border border-white/10 text-xs focus:border-[#d4af37] outline-none">
+        <textarea id="msgBody" rows="3" required placeholder="تفاصيل المعدات المطلوبة..." class="w-full p-3 rounded-xl bg-[#040508] border border-white/10 text-xs focus:border-[#d4af37] outline-none"></textarea>
+        <button type="submit" class="btn-luxury w-full py-3 rounded-xl text-xs">إرسال الطلب للإدارة</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="border-t border-[#d4af37]/15 py-8 px-4 text-center text-[11px] text-stone-400 bg-[#020305]">
+    <p class="font-brand tracking-[0.2em] text-[#f3e5ab] font-bold mb-1">LUMENIIX — HAUTE CINEMA HOUSE</p>
+    <p>تصميم وتطوير وإدارة: <span class="text-[#e5c158] font-bold">لمى ناصر الدراويش</span> | فلسطين - الخليل - دورا | 0593055156</p>
+  </footer>
+
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="velvet-glass max-w-2xl w-full rounded-3xl overflow-hidden border border-[#d4af37]/30 max-h-[92vh] overflow-y-auto">
+      <div class="relative bg-black">
+        <div id="modalMediaBox" class="w-full h-64 sm:h-80 bg-black"></div>
+        <button onclick="closeModal('productModal')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/80 border border-[#d4af37]/40 text-[#f3e5ab] text-xs font-bold hover:bg-[#d4af37] hover:text-black transition">X</button>
+      </div>
+      <div class="p-6">
+        <span id="modalBadge" class="text-[11px] font-bold text-[#d4af37] tracking-wider"></span>
+        <h3 id="modalTitle" class="text-xl font-bold mt-1 mb-1.5 text-white"></h3>
+        <p id="modalSpecs" class="text-stone-400 text-xs mb-5"></p>
+
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <button onclick="setOrderMode('BUY')" id="modeBuyBtn" class="p-3 rounded-xl border border-[#d4af37] bg-[#d4af37]/15 text-center font-bold text-xs">
+            <span class="block text-[11px] text-stone-300">اقتناء وشراء</span>
+            <span id="modalBuyPrice" class="text-base text-[#f3e5ab] font-extrabold"></span>
+          </button>
+          <button onclick="setOrderMode('RENT')" id="modeRentBtn" class="p-3 rounded-xl border border-white/10 bg-white/5 text-center font-bold text-xs">
+            <span class="block text-[11px] text-stone-300">تأجير يومي</span>
+            <span id="modalRentPrice" class="text-base text-emerald-400 font-extrabold"></span>
+          </button>
+        </div>
+
+        <div id="rentDatesBox" class="hidden grid grid-cols-2 gap-3 mb-4 p-3.5 rounded-2xl bg-[#040508] border border-[#d4af37]/20">
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">تاريخ الاستلام</label>
+            <input type="date" id="rentStart" onchange="updateRentCalc()" class="w-full p-2 rounded-lg bg-black border border-white/15 text-xs">
+          </div>
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">تاريخ الإرجاع</label>
+            <input type="date" id="rentEnd" onchange="updateRentCalc()" class="w-full p-2 rounded-lg bg-black border border-white/15 text-xs">
+          </div>
+          <p id="rentSummary" class="col-span-2 text-xs text-emerald-400 font-bold"></p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button onclick="confirmAddItem()" class="btn-luxury flex-1 py-3 rounded-xl text-xs">إضافة إلى الحقيبة</button>
+          <a id="modalWaBtn" target="_blank" class="px-5 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2">واتساب مباشر</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="velvet-glass max-w-lg w-full rounded-3xl p-6 border border-[#d4af37]/30 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-bold text-[#f3e5ab]">حقيبة الطلبات والحجوزات</h3>
+        <button onclick="closeModal('cartModal')" class="w-8 h-8 rounded-full bg-white/10 text-xs">X</button>
+      </div>
+      <div id="cartItemsList" class="space-y-2.5 mb-5"></div>
+      <div class="border-t border-white/10 pt-4 mb-4 flex justify-between font-bold text-base">
+        <span>الإجمالي:</span>
+        <span id="cartTotal" class="luxury-gold">$0</span>
+      </div>
+      <form onsubmit="submitOrder(event)" class="space-y-3">
+        <input type="text" id="custName" required placeholder="الاسم الكامل" class="w-full p-3 rounded-xl bg-[#040508] border border-white/10 text-xs">
+        <input type="tel" id="custPhone" required placeholder="رقم الهاتف / واتساب" class="w-full p-3 rounded-xl bg-[#040508] border border-white/10 text-xs">
+        <button type="submit" class="btn-luxury w-full py-3 rounded-xl text-xs">تأكيد الطلب وإرساله</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="velvet-glass max-w-4xl w-full rounded-3xl p-6 border border-[#d4af37]/35 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-5 border-b border-white/10 pb-4">
+        <div>
+          <h3 class="text-xl font-bold luxury-gold">لوحة إدارة LUMENIIX — لمى ناصر الدراويش</h3>
+          <p class="text-[11px] text-stone-400">إدارة الكتالوج، الفيديوهات، الطلبات، ورسائل العملاء</p>
+        </div>
+        <button onclick="closeModal('adminModal')" class="w-8 h-8 rounded-full bg-white/10 text-xs">X</button>
+      </div>
+
+      <form onsubmit="addNewProduct(event)" class="bg-[#040508] p-4 rounded-2xl border border-[#d4af37]/20 mb-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <h4 class="sm:col-span-3 font-bold text-xs text-[#f3e5ab]">+ إضافة معدة جديدة للكتالوج</h4>
+        <input type="text" id="pNameAr" required placeholder="اسم المنتج بالعربي" class="p-2.5 rounded-lg bg-black border border-white/10 text-xs">
+        <input type="text" id="pNameEn" required placeholder="Product Name (English)" class="p-2.5 rounded-lg bg-black border border-white/10 text-xs">
+        <select id="pCat" class="p-2.5 rounded-lg bg-black border border-white/10 text-xs">
+          <option value="cameras">كاميرات سينما</option>
+          <option value="lenses">عدسات</option>
+          <option value="drones">درون</option>
+          <option value="lighting">إضاءة</option>
+          <option value="stabilizers">مثبتات</option>
+          <option value="audio">صوتيات</option>
+        </select>
+        <input type="number" id="pPrice" required placeholder="سعر الشراء ($)" class="p-2.5 rounded-lg bg-black border border-white/10 text-xs">
+        <input type="number" id="pRent" required placeholder="التأجير اليومي ($)" class="p-2.5 rounded-lg bg-black border border-white/10 text-xs">
+        <input type="text" id="pYt" placeholder="رابط فيديو يوتيوب (اختياري)" class="p-2.5 rounded-lg bg-black border border-white/10 text-xs">
+        <button type="submit" class="sm:col-span-3 btn-luxury py-2.5 rounded-xl text-xs">نشر المعدة في المتجر فوراً</button>
+      </form>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <h4 class="font-bold text-xs mb-2.5 text-[#f3e5ab]">الطلبات والحجوزات الواردة</h4>
+          <div id="adminOrders" class="space-y-2 text-xs"></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs mb-2.5 text-emerald-400">رسائل العملاء</h4>
+          <div id="adminMessages" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lang = 'ar';
+    let products = [];
+    let currentCat = 'all';
+    let cart = [];
+    let activeProd = null;
+    let orderMode = 'BUY';
+    let selRig = { cam: null, lens: null, acc: null };
+
+    async function init() {
+      const res = await fetch('/api/products');
+      products = await res.json();
+      renderProducts();
+      initRigBuilder();
+    }
+
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').innerText = lang === 'ar' ? 'EN' : 'عربي';
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        el.innerText = el.getAttribute('data-' + lang);
+      });
+      renderProducts();
+      initRigBuilder();
+    }
+
+    function setCat(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.remove('bg-[#d4af37]', 'text-black', 'font-bold');
+        b.classList.add('velvet-glass', 'text-stone-300');
+      });
+      const active = document.querySelector('[data-cat="' + cat + '"]');
+      if (active) {
+        active.classList.remove('velvet-glass', 'text-stone-300');
+        active.classList.add('bg-[#d4af37]', 'text-black', 'font-bold');
+      }
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = currentCat === 'all' || p.category === currentCat;
+        const matchQ = p.nameEn.toLowerCase().includes(q) || p.nameAr.includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('productsGrid').innerHTML = filtered.map(p =>
+        '<div class="velvet-glass rounded-2xl overflow-hidden product-card flex flex-col justify-between">' +
+          '<div>' +
+            '<div class="relative h-48 overflow-hidden bg-black group cursor-pointer" onclick="openProduct(' + p.id + ')">' +
+              '<img src="' + p.image + '" alt="' + p.nameEn + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90 group-hover:opacity-100">' +
+              '<div class="absolute inset-0 bg-gradient-to-t from-[#040508] via-transparent to-transparent"></div>' +
+              '<span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-md bg-black/80 border border-[#d4af37]/40 text-[#f3e5ab] text-[10px] font-bold">' + (lang === 'ar' ? (p.badgeAr || 'PRO') : (p.badgeEn || 'PRO')) + '</span>' +
+              '<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/80 border border-white/10 text-[#f3e5ab] text-[10px] font-semibold flex items-center gap-1.5">▶ ' + (lang === 'ar' ? 'معاينة الفيديو' : 'Cinema Demo') + '</span>' +
+            '</div>' +
+            '<div class="p-4">' +
+              '<h3 class="font-bold text-sm mb-1 text-stone-100 line-clamp-1">' + (lang === 'ar' ? p.nameAr : p.nameEn) + '</h3>' +
+              '<p class="text-[11px] text-stone-400 line-clamp-2">' + (lang === 'ar' ? (p.specsAr || '') : (p.specsEn || '')) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="px-4 pb-4 pt-3 border-t border-white/5 flex items-center justify-between">' +
+            '<div>' +
+              '<span class="block text-base font-extrabold text-[#f3e5ab]">$' + p.price.toLocaleString() + '</span>' +
+              '<span class="text-[10px] text-emerald-400">' + (lang === 'ar' ? 'تأجير:' : 'Rent:') + ' $' + p.rentPerDay + '/' + (lang === 'ar' ? 'يوم' : 'day') + '</span>' +
+            '</div>' +
+            '<button onclick="openProduct(' + p.id + ')" class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-[#d4af37]/30 hover:bg-[#d4af37] hover:text-black text-[11px] font-bold transition">' + (lang === 'ar' ? 'التفاصيل' : 'Inspect') + '</button>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function openProduct(id) {
+  activeProd = products.find(p => p.id === id);
+  if (!activeProd) return;
+  const box = document.getElementById("modalMediaBox");
+  const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent(activeProd.nameEn + " cinema camera rig setup review 4k");
+  box.innerHTML = "<div class=\"relative w-full h-full\"><img src=\"" + activeProd.image + "\" class=\"w-full h-full object-cover opacity-80\"><div class=\"absolute inset-0 bg-gradient-to-t from-[#040508] via-black/40 to-transparent flex flex-col items-center justify-center p-4 text-center\"><a href=\"" + ytSearch + "\" target=\"_blank\" class=\"btn-luxury px-5 py-3 rounded-xl text-xs flex items-center gap-2 shadow-2xl\"><span>▶ مشاهدة المراجعة وشرح التركيب على YouTube</span></a><span class=\"text-[11px] text-stone-300 mt-2\">يفتح فيديوهات حقيقية لدقة التصوير وطريقة تركيب " + activeProd.nameEn + "</span></div></div>";
+  document.getElementById("modalBadge").innerText = lang === "ar" ? (activeProd.badgeAr || "") : (activeProd.badgeEn || "");
+  document.getElementById("modalTitle").innerText = lang === "ar" ? activeProd.nameAr : activeProd.nameEn;
+  document.getElementById("modalSpecs").innerText = lang === "ar" ? (activeProd.specsAr || "") : (activeProd.specsEn || "");
+  document.getElementById("modalBuyPrice").innerText = "$" + activeProd.price.toLocaleString();
+  document.getElementById("modalRentPrice").innerText = "$" + activeProd.rentPerDay + (lang === "ar" ? "/يوم" : "/day");
+  document.getElementById("modalWaBtn").href = "https://wa.me/970593055156?text=" + encodeURIComponent("مرحباً LUMENIIX، أستفسر عن: " + activeProd.nameAr);
+  setOrderMode("BUY");
+  document.getElementById("productModal").classList.remove("hidden");
+}
+function setOrderMode(mode) {
+      orderMode = mode;
+      const buyBtn = document.getElementById('modeBuyBtn');
+      const rentBtn = document.getElementById('modeRentBtn');
+      const datesBox = document.getElementById('rentDatesBox');
+      if (mode === 'BUY') {
+        buyBtn.className = 'p-3 rounded-xl border border-[#d4af37] bg-[#d4af37]/15 text-center font-bold text-xs';
+        rentBtn.className = 'p-3 rounded-xl border border-white/10 bg-white/5 text-center font-bold text-xs';
+        datesBox.classList.add('hidden');
+      } else {
+        rentBtn.className = 'p-3 rounded-xl border border-emerald-500 bg-emerald-500/15 text-center font-bold text-xs';
+        buyBtn.className = 'p-3 rounded-xl border border-white/10 bg-white/5 text-center font-bold text-xs';
+        datesBox.classList.remove('hidden');
+      }
+    }
+
+    function getRentDays() {
+      const s = document.getElementById('rentStart').value;
+      const e = document.getElementById('rentEnd').value;
+      if (!s || !e) return 1;
+      const diff = Math.ceil((new Date(e) - new Date(s)) / (1000 * 60 * 60 * 24));
+      return diff > 0 ? diff : 1;
+    }
+
+    function updateRentCalc() {
+      if (!activeProd) return;
+      const days = getRentDays();
+      document.getElementById('rentSummary').innerText = (lang === 'ar' ? 'المدة: ' : 'Duration: ') + days + (lang === 'ar' ? ' أيام — الإجمالي: $' : ' days — Total: $') + (days * activeProd.rentPerDay);
+    }
+
+    function confirmAddItem() {
+      if (!activeProd) return;
+      if (orderMode === 'BUY') {
+        cart.push({ title: activeProd.nameAr, mode: 'اقتناء', total: activeProd.price, dates: '-' });
+      } else {
+        const days = getRentDays();
+        const s = document.getElementById('rentStart').value || '2026-12-10';
+        const e = document.getElementById('rentEnd').value || '2026-12-12';
+        cart.push({ title: activeProd.nameAr, mode: 'تأجير (' + days + ' أيام)', total: days * activeProd.rentPerDay, dates: s + ' -> ' + e });
+      }
+      updateCartUI();
+      closeModal('productModal');
+    }
+
+    function initRigBuilder() {
+      const cams = products.filter(p => p.category === 'cameras').slice(0, 4);
+      const lenses = products.filter(p => p.category === 'lenses');
+      const accs = products.filter(p => ['lighting', 'stabilizers', 'audio'].includes(p.category)).slice(0, 3);
+      if (!selRig.cam && cams.length) selRig.cam = cams[0];
+      if (!selRig.lens && lenses.length) selRig.lens = lenses[0];
+      if (!selRig.acc && accs.length) selRig.acc = accs[0];
+
+      document.getElementById('rigCamOptions').innerHTML = cams.map(c =>
+        '<button type="button" onclick="pickRig(\'cam\', ' + c.id + ')" class="p-3 rounded-xl border text-right transition ' + (selRig.cam && selRig.cam.id === c.id ? 'border-[#d4af37] bg-[#d4af37]/15' : 'border-white/10 bg-[#040508] hover:border-white/25') + '">' +
+          '<span class="block text-xs font-bold text-stone-100 truncate">' + (lang === 'ar' ? c.nameAr : c.nameEn) + '</span>' +
+          '<span class="text-[11px] text-[#e5c158]">$' + c.price.toLocaleString() + '</span>' +
+        '</button>'
+      ).join('');
+
+      document.getElementById('rigLensOptions').innerHTML = lenses.map(l =>
+        '<button type="button" onclick="pickRig(\'lens\', ' + l.id + ')" class="p-3 rounded-xl border text-right transition ' + (selRig.lens && selRig.lens.id === l.id ? 'border-[#d4af37] bg-[#d4af37]/15' : 'border-white/10 bg-[#040508] hover:border-white/25') + '">' +
+          '<span class="block text-xs font-bold text-stone-100 truncate">' + (lang === 'ar' ? l.nameAr : l.nameEn) + '</span>' +
+          '<span class="text-[11px] text-[#e5c158]">$' + l.price.toLocaleString() + '</span>' +
+        '</button>'
+      ).join('');
+
+      document.getElementById('rigAccOptions').innerHTML = accs.map(a =>
+        '<button type="button" onclick="pickRig(\'acc\', ' + a.id + ')" class="p-3 rounded-xl border text-right transition ' + (selRig.acc && selRig.acc.id === a.id ? 'border-[#d4af37] bg-[#d4af37]/15' : 'border-white/10 bg-[#040508] hover:border-white/25') + '">' +
+          '<span class="block text-xs font-bold text-stone-100 truncate">' + (lang === 'ar' ? a.nameAr : a.nameEn) + '</span>' +
+          '<span class="text-[11px] text-[#e5c158]">$' + a.price.toLocaleString() + '</span>' +
+        '</button>'
+      ).join('');
+
+      updateRigDisplay();
+    }
+
+    function pickRig(type, id) {
+      selRig[type] = products.find(p => p.id === id);
+      initRigBuilder();
+    }
+
+    function updateRigDisplay() {
+      if (!selRig.cam || !selRig.lens || !selRig.acc) return;
+      document.getElementById('visCamName').innerText = lang === 'ar' ? selRig.cam.nameAr : selRig.cam.nameEn;
+      document.getElementById('visLensName').innerText = lang === 'ar' ? selRig.lens.nameAr : selRig.lens.nameEn;
+      document.getElementById('visAccName').innerText = lang === 'ar' ? selRig.acc.nameAr : selRig.acc.nameEn;
+      const buy = Math.round((selRig.cam.price + selRig.lens.price + selRig.acc.price) * 0.85);
+      const rent = Math.round((selRig.cam.rentPerDay + selRig.lens.rentPerDay + selRig.acc.rentPerDay) * 0.85);
+      document.getElementById('kitBuyTotal').innerText = '$' + buy.toLocaleString();
+      document.getElementById('kitRentTotal').innerText = '$' + rent + (lang === 'ar' ? ' / يوم' : ' / day');
+    }
+
+    function addKitToCart() {
+      if (!selRig.cam || !selRig.lens || !selRig.acc) return;
+      const buy = Math.round((selRig.cam.price + selRig.lens.price + selRig.acc.price) * 0.85);
+      cart.push({ title: 'منظومة مركّبة: ' + selRig.cam.nameEn + ' + ' + selRig.lens.nameEn, mode: 'باقة خصم 15%', total: buy, dates: '-' });
+      updateCartUI();
+      openCart();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cartCount').innerText = cart.length;
+      const total = cart.reduce((sum, i) => sum + i.total, 0);
+      document.getElementById('cartTotal').innerText = '$' + total.toLocaleString();
+      document.getElementById('cartItemsList').innerHTML = cart.length ? cart.map((item, idx) =>
+        '<div class="p-3 rounded-xl bg-[#040508] border border-white/10 flex justify-between items-center text-xs">' +
+          '<div>' +
+            '<p class="font-bold text-stone-100">' + item.title + '</p>' +
+            '<p class="text-stone-400 text-[11px]">' + item.mode + (item.dates !== '-' ? ' | ' + item.dates : '') + '</p>' +
+          '</div>' +
+          '<div class="flex items-center gap-3">' +
+            '<span class="font-bold text-[#f3e5ab]">$' + item.total.toLocaleString() + '</span>' +
+            '<button onclick="cart.splice(' + idx + ',1);updateCartUI()" class="text-red-400">X</button>' +
+          '</div>' +
+        '</div>'
+      ).join('') : '<p class="text-center text-stone-400 text-xs py-4">الحقيبة فارغة حالياً</p>';
+    }
+
+    function openCart() { updateCartUI(); document.getElementById('cartModal').classList.remove('hidden'); }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      if (id === 'productModal') document.getElementById('modalMediaBox').innerHTML = '';
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      if (!cart.length) return alert('يرجى إضافة معدات للحقيبة أولاً');
+      const payload = {
+        customerName: document.getElementById('custName').value,
+        phone: document.getElementById('custPhone').value,
+        type: cart.map(i => i.mode).join(' + '),
+        items: cart.map(i => i.title).join(' | '),
+        dates: cart.map(i => i.dates).join(', '),
+        total: cart.reduce((s, i) => s + i.total, 0)
+      };
+      const res = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json();
+      alert('تم اعتماد طلبك بنجاح برقم: ' + data.id + '\nسيتواصل معك فريق LUMENIIX بإدارة لمى ناصر الدراويش فوراً.');
+      cart = [];
+      updateCartUI();
+      closeModal('cartModal');
+    }
+
+    async function sendMessage(e) {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('msgName').value,
+        phone: document.getElementById('msgPhone').value,
+        subject: document.getElementById('msgSubject').value,
+        message: document.getElementById('msgBody').value
+      };
+      await fetch('/api/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      alert('تم إرسال رسالتك بنجاح إلى لمى ناصر الدراويش!');
+      e.target.reset();
+    }
+
+    async function openAdmin() {
+      const [ordRes, msgRes] = await Promise.all([fetch('/api/orders'), fetch('/api/messages')]);
+      const orders = await ordRes.json();
+      const msgs = await msgRes.json();
+      document.getElementById('adminOrders').innerHTML = orders.map(o =>
+        '<div class="p-3 rounded-xl bg-[#040508] border border-white/10">' +
+          '<div class="flex justify-between font-bold text-[#f3e5ab]"><span>' + o.id + ' - ' + o.customerName + '</span><span>$' + o.total + '</span></div>' +
+          '<p class="text-stone-300 mt-1">' + o.items + '</p>' +
+          '<p class="text-stone-400 text-[11px]">' + o.phone + ' | ' + o.dates + '</p>' +
+        '</div>'
+      ).join('');
+      document.getElementById('adminMessages').innerHTML = msgs.map(m =>
+        '<div class="p-3 rounded-xl bg-[#040508] border border-white/10">' +
+          '<div class="flex justify-between font-bold text-emerald-300"><span>' + m.name + ' (' + m.phone + ')</span><span>' + m.date + '</span></div>' +
+          '<p class="font-semibold text-white mt-1">' + m.subject + '</p>' +
+          '<p class="text-stone-400 mt-0.5">' + m.message + '</p>' +
+        '</div>'
+      ).join('');
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+
+    async function addNewProduct(e) {
+      e.preventDefault();
+      const payload = {
+        nameAr: document.getElementById('pNameAr').value,
+        nameEn: document.getElementById('pNameEn').value,
+        category: document.getElementById('pCat').value,
+        price: Number(document.getElementById('pPrice').value),
+        rentPerDay: Number(document.getElementById('pRent').value),
+        badgeAr: 'إصدار جديد',
+        badgeEn: 'NEW RELEASE',
+        specsAr: 'مواصفات سينمائية معتمدة من دار LUMENIIX',
+        specsEn: 'Certified Cinema Gear by LUMENIIX House',
+        image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85',
+        video: document.getElementById('pYt').value || 'https://www.youtube.com/embed/v3u7N2E6j8w?autoplay=1&mute=1'
+      };
+      await fetch('/api/products', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      alert('تم نشر المعدة الجديدة بنجاح!');
+      e.target.reset();
+      init();
+    }
+
+    init();
+  </script>
+</body>
+</html>
